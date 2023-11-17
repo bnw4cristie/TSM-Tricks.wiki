@@ -5,7 +5,7 @@ $ dsmadmc --help
 ANS8017E Command line parameter 1: '-help' is not valid.
 ```
 
-Somewhere in the documentation should be described how to use it. After some long search (and of course a restart due to the newly change of the IBM website structure) we found it: [IBM Knowledge Center - Administrative client options](https://www.ibm.com/support/knowledgecenter/SSGSG7_7.1.6/srv.reference/r_cmdline_adclient_options.html) (Date of access: Aug, 1st, 2016)
+Somewhere in the documentation should be described how to use it. After some long search (and of course a restart due to the newly change of the IBM website structure) I found it: [IBM Knowledge Center - Administrative client options (V8.1.20, accessed 2023-11-17)](https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=client-administrative-options)
 
 But as everybody knows: nothing is as permanent as the change of the IBM website, we decided to make a copy:
 
@@ -22,7 +22,7 @@ In all administrative client modes, you can use options to modify administrative
 
 ## Example of using administrative client options
 
-You can enter the DSMADMC command with your user ID and password by using the -ID and -PASSWORD options so that you are not prompted for that information. To have Tivoli® Storage Manager redirect all output to a file, specify the -OUTFILE option with a destination file name. For example, to issue the QUERY NODE command in batch mode with the output redirected to the SAVE.OUT file, enter:
+You can enter the `DSMADMC` command with your user ID and password by using the -ID and -PASSWORD options so that you are not prompted for that information. To have Tivoli® Storage Manager redirect all output to a file, specify the -OUTFILE option with a destination file name. For example, to issue the `QUERY NODE` command in batch mode with the output redirected to the SAVE.OUT file, enter:
 
 ```
 dsmadmc -id=sullivan -password=secret -outfile=save.out query node 
@@ -30,7 +30,7 @@ dsmadmc -id=sullivan -password=secret -outfile=save.out query node
 
 ## Options
 
-Administrative client options can be specified with the DSMADMC command and are valid from an administrative client session only. You can type an option in uppercase letters, lowercase letters, or any combination. Uppercase letters denote the shortest acceptable abbreviation. If an option appears entirely in uppercase letters, you cannot abbreviate it.
+Administrative client options can be specified with the `DSMADMC` command and are valid from an administrative client session only. You can type an option in uppercase letters, lowercase letters, or any combination. Uppercase letters denote the shortest acceptable abbreviation. If an option appears entirely in uppercase letters, you cannot abbreviate it.
 
 ### `-ALWAYSPrompt`
 
@@ -40,24 +40,24 @@ If the input is redirected, only the command output is displayed. If this option
 
 ### `-CHECKAliashalt`
 
-Allows the administrative client to recognize an alias for the HALT command as set in the ALIASHALT server option. See ALIASHALT for details.
+Allows the administrative client to recognize an alias for the `HALT` command as set in the ALIASHALT server option. See [ALIASHALT](https://www.ibm.com/docs/en/SSEQVQ_8.1.20/srv.reference/r_opt_server_aliashalt.html#r_opt_server_aliashalt) for details.
 
 ### `-COMMAdelimited`
 
-Specifies that any tabular output from a server query is to be formatted as comma-separated strings rather than in readable format. This option is intended to be used primarily when you redirect the output of an SQL query (SELECT command). The comma-separated value format is a standard data format, which can be processed by many common programs, including spreadsheets, databases, and report generators.
+Specifies that any tabular output from a server query is to be formatted as comma-separated strings rather than in readable format. This option is intended to be used primarily when you redirect the output of an SQL query (`SELECT` command). The comma-separated value format is a standard data format, which can be processed by many common programs, including spreadsheets, databases, and report generators.
 
 ### `-CONsolemode`
 
 Specifies that Tivoli Storage Manager runs in console mode. Most server console output is echoed to your screen. The exception are items such as responses to query commands that are issued from the console, trace output, or any system messages that displayed on the console.
 
-### `-DATAONLY=NO` or `-DATAONLY=YES`
+### `-DATAONLY=NO` or `YES`
 
 Specifies whether product version information and output headers display with the output. *The default is NO*.
 
 - `NO`: Specifies that the product version information and output column headers display.
 - `YES`: Suppresses the product version information and output column headers.
 
-### `-DISPLaymode=LISt` or `-DISPLaymode=TABle`
+### `-DISPLaymode=LISt` or `TABle`
 
 You can force the QUERY output to tabular or list format regardless of the command-line window column width.
 
@@ -66,6 +66,10 @@ If you are using the -DISPLAYMODE option and you want the output to go to a file
 ### `-ID=userid`
 
 Specifies the administrator's user ID.
+
+**Tip:**
+
+The `-CREDENTIALSFILE` option is preferred as a secure alternative to the -ID and -PASSWORD options. **However, the `-CREDENTIALSFILE` option cannot be used with administrator IDs that are configured for multifactor authentication (MFA).**
 
 ### `-Itemcommit`
 
@@ -97,6 +101,29 @@ In interactive, console, or mount mode sessions, output displays on your screen.
 
 Specifies the administrator's password.
 
+If the administrator has multifactor authentication (MFA) set up on the account, a time-based one-time password (TOTP) must also be appended at the end of the password.
+
+**Tip**:
+The `-CREDENTIALSFILE` option is preferred as a secure alternative to the `-ID` and `-PASSWORD` options. **However, the `-CREDENTIALSFILE` option cannot be used with administrator IDs that are configured for multifactor authentication (MFA).**
+
+### `-CREDentialsfile=filename`
+Specifies the name of the file that contains the administrator ID and password. For noninteractive sessions, the `-CREDENTIALSFILE` option is preferred as a secure alternative to the `-ID` and `-PASSWORD` options. This option cannot be used with administrator IDs that are configured for multifactor authentication (MFA).
+    
+The *filename* is a plain text file that consists of two lines. The first line is the administrator ID, beginning in column 1. The second line is the password, beginning in column 1. Do not add blank spaces or other extra characters to the file.
+
+**Example:**
+
+Create a plain text file for admin ID *“monitoradmin”* and password *“topsecretpw”*.
+```
+    monitoradmin
+    topsecretpwd
+```
+
+**Attention:**
+
+Store the credentials file in a directory to which only the owner and other authorized users have access. Set permissions on the file to grant access only to the owner and authorized users.
+
+
 ### `-Quiet`
 
 Specifies that Tivoli Storage Manager does not display standard output messages to your screen. However, when you use this option, certain error messages still appear.
@@ -107,7 +134,7 @@ Specifies the server stanza in the dsm.sys file. The client uses the server stan
 
 ### `-TABdelimited`
 
-Specifies that any tabular output from a server query is to be formatted as tab-separated strings rather than in readable format. This option is intended to be used primarily when you redirect the output of an SQL query (`SELECT command`). The tab-separated value format is a standard data format, which can be processed by many common programs, including spreadsheets, databases, and report generators.
+Specifies that any tabular output from a server query is to be formatted as tab-separated strings rather than in readable format. This option is intended to be used primarily when you redirect the output of an SQL query (`SELECT` command). The tab-separated value format is a standard data format, which can be processed by many common programs, including spreadsheets, databases, and report generators.
 
 ### `-TCPPort`
 
@@ -119,3 +146,6 @@ Specifies a TCP/IP server address for a Tivoli Storage Manager server. The `TCPS
 
 # printerfriendly pdf
 Coming soon ;-)
+
+# old ressources
+[Reference page for dsmadmc V7.1.6](https://www.ibm.com/support/knowledgecenter/SSGSG7_7.1.6/srv.reference/r_cmdline_adclient_options.html) (Date of access: Aug, 1st, 2016)
