@@ -14,7 +14,7 @@ This page is under construction!
 # Background Information
 
 # Tipps 'n' Tricks
-- Manpage of `dsmadmc`
+- [Manpage of `dsmadmc`](https://github.com/bnw4cristie/TSM-Tricks/wiki/manpage-dsmadmc)
 - Starting Servers in Maintenance Mode
 - Use of `screen` (Linux + AIX only)
 
