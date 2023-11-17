@@ -4,6 +4,13 @@ Here I'll collect all the stuff and information I call useful but sometimes hard
 
 well, you'll figure out, I'm Linux addicted, so please forgive my ignorance of Windows.
 
+<img src="https://www.pngall.com/wp-content/uploads/2018/04/Under-Construction-PNG.png" alt="This page is under construction!" width="100"/>
+This page is under construction!
+<img src="https://www.pngall.com/wp-content/uploads/2018/04/Under-Construction-PNG.png" alt="This page is under construction!" width="100"/>
+
+***
+
+
 # Background Information
 
 # Tipps 'n' Tricks
