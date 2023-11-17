@@ -4,10 +4,11 @@ Unfortunately the TSM^H ISP commands does not offer additional information on â€
 $ dsmadmc --help
 ANS8017E Command line parameter 1: '-help' is not valid.
 ```
+Neither there's no man page at all.
 
-Somewhere in the documentation should be described how to use it. After some long search (and of course a restart due to the newly change of the IBM website structure) I found it: [IBM Knowledge Center - Administrative client options (V8.1.20, accessed 2023-11-17)](https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=client-administrative-options)
+Unfortunately, IBM sometimes reorganizes it's website structure, so that many stored links are getting invalid.
 
-But as everybody knows: nothing is as permanent as the change of the IBM website, we decided to make a copy:
+To keep this information of the essential dsmadmc command, this page holds a copy of it. Actually (Version 8.1.20, November 2023) you can find it under [IBM Knowledge Center - Administrative client options](https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=client-administrative-options)
 
 # Administrative client options
 
