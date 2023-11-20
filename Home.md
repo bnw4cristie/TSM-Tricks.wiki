@@ -25,3 +25,4 @@ This page is under construction!
 - [ISP 8.1.20 Admin Command Reference](https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=utilities-administrative-commands)
 - [ISP 8.1.20 Server Options Reference](https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=utilities-server-options)
 - [ISP 8.1.20 Client Options Reference](https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=options-client-reference)
+- [IBM Blueprints including sizing and performance measurement tools](https://www.ibm.com/support/pages/node/1146352)
