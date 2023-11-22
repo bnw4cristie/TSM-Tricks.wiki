@@ -5,7 +5,7 @@ Here I'll collect all the stuff and information I call useful but sometimes hard
 well, you'll figure out, I'm Linux addicted, so please forgive my ignorance of Windows.
 
 <img src="https://www.pngall.com/wp-content/uploads/2018/04/Under-Construction-PNG.png" alt="This page is under construction!" width="100"/>
-This page is under construction!
+This page is (always) under construction ;-)
 <img src="https://www.pngall.com/wp-content/uploads/2018/04/Under-Construction-PNG.png" alt="This page is under construction!" width="100"/>
 
 ***
@@ -18,6 +18,7 @@ This page is under construction!
 - [Starting Servers in Maintenance Mode](https://github.com/bnw4cristie/TSM-Tricks/wiki/TSM-Maintenance-Mode)
 - [Use of `screen` (Linux + AIX only)](https://github.com/bnw4cristie/TSM-Tricks/wiki/screen)
 
+- [Recipe for moving a TSM instance to another host (Linux only)](https://github.com/bnw4cristie/TSM-Tricks/blob/main/Recipes/Moving_a_TSM_instance_to_another_host.md)
 # Workarounds
 
 # useful links
