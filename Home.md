@@ -21,7 +21,7 @@ This page is (always) under construction ;-)
 - [Recipe for moving a TSM instance to another host (Linux only)](https://github.com/bnw4cristie/TSM-Tricks/blob/main/Recipes/Moving_a_TSM_instance_to_another_host.md)
 - [Recipe for offline Reorganization of a DB2 in the scope of TSM/ISP](https://github.com/bnw4cristie/TSM-Tricks/tree/main/DB2)
 # Workarounds
-
+- [Running the TSM scheduler as a systemd service](https://github.com/bnw4cristie/TSM-Tricks/wiki/TSM-Scheduler-as-systemd-service)
 # useful links
 ## IBM documentation
 - [ISP 8.1.20 Admin Command Reference](https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=utilities-administrative-commands)
