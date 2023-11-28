@@ -20,6 +20,7 @@ This page is (always) under construction ;-)
 
 - [Recipe for moving a TSM instance to another host (Linux only)](https://github.com/bnw4cristie/TSM-Tricks/blob/main/Recipes/Moving_a_TSM_instance_to_another_host.md)
 - [Recipe for offline Reorganization of a DB2 in the scope of TSM/ISP](https://github.com/bnw4cristie/TSM-Tricks/tree/main/DB2)
+- [Signing Linux Kernel Modules (t.b.d.)]
 # Workarounds
 - [Running the TSM scheduler as a systemd service](https://github.com/bnw4cristie/TSM-Tricks/wiki/TSM-Scheduler-as-systemd-service)
 # useful links
