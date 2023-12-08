@@ -27,6 +27,11 @@ This page is (always) under construction ;-)
 ## Download Links
 - IBM FTP Server containing all "free" Software
   - [BA-Client Releases](https://public.dhe.ibm.com/storage/tivoli-storage-management/maintenance/client/)
+  - [BA-Client Fixpacks](https://public.dhe.ibm.com/storage/tivoli-storage-management/patches/client/)
+  - [Server Fixpacks](https://public.dhe.ibm.com/storage/tivoli-storage-management/patches/server/)
+  - [ISP Operations Center Releases](https://public.dhe.ibm.com/storage/tivoli-storage-management/maintenance/opcenter/)
+  - [ISP Operations Center Fixpacks](https://public.dhe.ibm.com/storage/tivoli-storage-management/patches/opcenter/) <br>
+  **IMPORTANT: IBM stopped the delivery of Fixpacks with version 8.1.16! Since then only e-fixes can requested from the support!**
 ## IBM documentation
 - [ISP 8.1.20 Admin Command Reference](https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=utilities-administrative-commands)
 - [ISP 8.1.20 Server Options Reference](https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=utilities-server-options)
