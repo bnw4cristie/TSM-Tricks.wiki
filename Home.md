@@ -24,6 +24,9 @@ This page is (always) under construction ;-)
 # Workarounds
 - [Running the TSM scheduler as a systemd service](https://github.com/bnw4cristie/TSM-Tricks/wiki/TSM-Scheduler-as-systemd-service)
 # useful links
+## Download Links
+- IBM FTP Server containing all "free" Software
+  - [BA-Client Releases](https://public.dhe.ibm.com/storage/tivoli-storage-management/maintenance/client/)
 ## IBM documentation
 - [ISP 8.1.20 Admin Command Reference](https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=utilities-administrative-commands)
 - [ISP 8.1.20 Server Options Reference](https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=utilities-server-options)
