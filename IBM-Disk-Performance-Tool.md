@@ -11,7 +11,10 @@ An [IBM Technote on the diskperf tool](https://www-01.ibm.com/support/docview.ws
   - RHEL + Derivates:<br>t.d.b.
 
 ## Usage
-The tsmdiskperf-Tool supports different workloads such as *db* or *stgpool* and also different access modes, number of parallel threads and so on:
+The tsmdiskperf-Tool supports different workloads such as *db* or *stgpool* and also different access modes, number of parallel threads and so on:<br>
 <code>
-...
+USAGE: perl tsmdiskperf.pl workload=db|stgpool [fslist=/fs1,/fs2,...]
+              [mode=readonly|writeonly|writeread|writerandread|randreadonly] [readers=num]
+              [devs=dev1,dev2,...] [rand=randlow|randmed|randhigh] [size=xsmall]
+    (1): The mode option can only be combined with workload=stgpool
 </code>
