@@ -1,0 +1,17 @@
+IBM offers a _diskperf tool_ for measuring the performance of the attached disk in the scope of database and storagepool usage.
+
+The script cannot be found directly using google or so, because it's part of the [IBM Spectrum Protect Blueprints Toolset](https://www.ibm.com/support/pages/ibm-spectrum-protect-blueprints). The download link are at the bottom of the page, just scroll down.
+
+An [IBM Technote on the diskperf tool](https://www-01.ibm.com/support/docview.wss?uid=swg22015809) gives some hints in interpreting the results, but does not include a link for the download (the link towards the blueprints itself is also broken).
+
+## General Remarks
+- using Linux some additional packages are needed:
+  - Debian / Ubuntu:<br>`sudo apt-get install sysstat`
+  - SLES (at least SLES12):<br>`sudo zypper install sysstat iotop`
+  - RHEL + Derivates:<br>t.d.b.
+
+## Usage
+The tsmdiskperf-Tool supports different workloads such as *db* or *stgpool* and also different access modes, number of parallel threads and so on:
+<code>
+...
+</code>
