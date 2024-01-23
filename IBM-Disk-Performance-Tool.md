@@ -12,9 +12,16 @@ An [IBM Technote on the diskperf tool](https://www-01.ibm.com/support/docview.ws
 
 ## Usage
 The tsmdiskperf-Tool supports different workloads such as *db* or *stgpool* and also different access modes, number of parallel threads and so on:<br>
-<code>
-USAGE: perl tsmdiskperf.pl workload=db|stgpool [fslist=/fs1,/fs2,...]
-              [mode=readonly|writeonly|writeread|writerandread|randreadonly] [readers=num]
-              [devs=dev1,dev2,...] [rand=randlow|randmed|randhigh] [size=xsmall]
-    (1): The mode option can only be combined with workload=stgpool
-</code>
+```
+USAGE: perl tsmdiskperf.pl workload=db|stgpool \
+                           [fslist=/fs1,/fs2,...] \
+                           [mode=readonly|writeonly|writeread|writerandread|randreadonly] \
+                           [readers=num] \
+                           [devs=dev1,dev2,...] \
+                           [rand=randlow|randmed|randhigh] \
+                           [size=xsmall]
+```
+with
+  - `workload=db|stgpool` : switch between typical access pattern for db or stgpool
+  - `[fslist=/fs1,/fs2,...]` : list of filesystems, given by it's path. Optional, default setting is `/tsminst1/TSMfile00` / `/tsminst1/TSMdbspace00`
+  - `
