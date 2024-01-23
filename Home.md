@@ -40,6 +40,7 @@ This page is (always) under construction ;-)
 - [ISP 8.1.21 Client Options Reference](https://www.ibm.com/docs/en/storage-protect/8.1.21?topic=options-client-reference)
 ### further IBM documentation
 - [IBM Spectrum Protect Blueprints, including tools for sizing and performance measurement](https://www.ibm.com/support/pages/node/1146352)
+  - [IBM Disk Performance Monitoring Tool]
 - [(Background-)Information about Distributing ISP Certificates to the clients](https://www.ibm.com/docs/en/storage-protect/8.1.21?topic=errors-automating-distribution-storage-protect-server-certificate-clients)
 - [IBM Spectrum Protect server-supported file systems](https://www.ibm.com/support/pages/ibm-spectrum-protect-server-supported-file-systems)
 ### other Ressouces
