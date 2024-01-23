@@ -24,4 +24,8 @@ USAGE: perl tsmdiskperf.pl workload=db|stgpool \
 with
   - `workload=db|stgpool` : switch between typical access pattern for db or stgpool
   - `[fslist=/fs1,/fs2,...]` : list of filesystems, given by it's path. Optional, default setting is `/tsminst1/TSMfile00` / `/tsminst1/TSMdbspace00`
-  - `
+  - `[mode=readonly|writeonly|writeread|writerandread|randreadonly]`
+  - `[readers=num]` : , default is `-1` which means th..
+  - `[devs=dev1,dev2,...]` : list of filesystems given by it' device path. *Optional*, default is usage of `fslist=`
+  - `[rand=randlow|randmed|randhigh]` : t.b.d.
+  - `[size=xsmall]` : setting for small environment limits the number of I/Os per Thread to 5000 (instead of 250k for <= 4 Filespaces, 500k for <= 8 Filespaces)
