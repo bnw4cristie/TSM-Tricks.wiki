@@ -25,7 +25,7 @@ This page is (always) under construction ;-)
 - [Running the TSM scheduler as a systemd service](https://github.com/bnw4cristie/TSM-Tricks/wiki/TSM-Scheduler-as-systemd-service)
 
 # Nice2Know (N2K)
-- initial, actually unsorted
+- [initial, actually unsorted](https://github.com/bnw4cristie/TSM-Tricks/wiki/Nice2Know)
 
 # useful links
 ## Download Links
