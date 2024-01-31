@@ -15,7 +15,8 @@ Protect: TSM>select NODE_NAME, -
          from OCCUPANCY group by NODE_NAME
 
 NODE_NAME                               PHYSICAL MB                  LOGICAL MB                REPORTING MB
------------------------     -----------------------     -----------------------     -----------------------
+
+
 2016-TBMR                                 108509.24                   108509.24                   108518.20
 CENT65-TBMR                                 3382.39                     3382.39                     3382.39
 GT56                                           0.05                        0.05                    17070.61
@@ -29,7 +30,7 @@ WTX                                                                             
 Protect: TSM02>select NODE_NAME, TOTAL_MB from auditocc          
 
 NODE_NAME                                  TOTAL_MB
------------------------     -----------------------
+
 2016-TBMR                                    108518
 CENT65-TBMR                                    3382
 GT56                                          17071
