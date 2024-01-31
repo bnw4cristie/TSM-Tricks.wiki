@@ -1,0 +1,1 @@
+# N2K: DB2 Occupancy Table
