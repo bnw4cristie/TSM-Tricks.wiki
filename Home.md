@@ -23,6 +23,10 @@ This page is (always) under construction ;-)
 - [Signing Linux Kernel Modules (t.b.d.)]
 # Workarounds
 - [Running the TSM scheduler as a systemd service](https://github.com/bnw4cristie/TSM-Tricks/wiki/TSM-Scheduler-as-systemd-service)
+
+# Nice2Know (N2K)
+- initial, actually unsorted
+
 # useful links
 ## Download Links
 - IBM FTP Server containing all "free" Software
