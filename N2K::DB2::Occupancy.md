@@ -1,5 +1,5 @@
 # N2K: DB2 Occupancy vs. Auditocc Table
-
+![](https://camo.githubusercontent.com/82019ed57614a9e6f6e24c89c27420949c5a562d11bc4429ecfabe6ac1867d57/68747470733a2f2f7777772e706e67616c6c2e636f6d2f77702d636f6e74656e742f75706c6f6164732f323031382f30342f556e6465722d436f6e737472756374696f6e2d504e472e706e67)
 ## Meaning of different measures in the `OCCUPANCY` table
 - `LOGICAL_MB` is the amount of space that is used by a file space **after it is reduced by data deduplication**.
 - `REPORTING_MB` is the amount of space that is occupied **before the data is deduplicated**.
@@ -17,6 +17,11 @@
 | `SPACEMG_COPY_MB` | |
 | `TOTAL_MB` | |
 | `BACKUP_ACTIVE_MB` | |
+
+## Important Remarks
+Depending on the kind of the storagepool some measures are not accessable:
+- for `Directory Container Pools`, there will be no values for `LOGICAL_MB` and `PHYSICAL_MB`
+- for *Tape*- and #`FILE` Devclasses the value for `PHYSICAL_MB` will be larger due to the *space within aggregates*, this gap can raise up to 50% (observed by the author)
 
 
 ## Example Values 
