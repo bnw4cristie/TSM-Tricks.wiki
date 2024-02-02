@@ -1,5 +1,7 @@
 # N2K: DB2 Occupancy vs. Auditocc Table
-![](https://camo.githubusercontent.com/82019ed57614a9e6f6e24c89c27420949c5a562d11bc4429ecfabe6ac1867d57/68747470733a2f2f7777772e706e67616c6c2e636f6d2f77702d636f6e74656e742f75706c6f6164732f323031382f30342f556e6465722d436f6e737472756374696f6e2d504e472e706e67)
+<img src="https://www.pngall.com/wp-content/uploads/2018/04/Under-Construction-PNG.png" alt="This page is under construction!" width="100"/>
+_Content must be verified._
+
 ## Meaning of different measures in the `OCCUPANCY` table
 - `LOGICAL_MB` is the amount of space that is used by a file space **after it is reduced by data deduplication**.
 - `REPORTING_MB` is the amount of space that is occupied **before the data is deduplicated**.
@@ -9,14 +11,14 @@
 ## Meaning of the entries in the `AUDITOCC` table
 | Entry | Meaning |
 | :----:| :------ |
-| `BACKUP_MB` | |
-| `BACKUP_COPY_MB` | |
-| `ARCHIVE_MB` | |
-| `ARCHIVE_COPY_MB` | |
-| `SPACEMG_MB` | |
-| `SPACEMG_COPY_MB` | |
-| `TOTAL_MB` | |
-| `BACKUP_ACTIVE_MB` | |
+| `BACKUP_MB` | sum of all data backed up in all primary pools |
+| `BACKUP_COPY_MB` | sum of all data backed up in all copy pools including `protect local` pools |
+| `ARCHIVE_MB` | sum of all data archived in all primary pools |
+| `ARCHIVE_COPY_MB` | sum of all data archived in all copy pools including `protect local` pools |
+| `SPACEMG_MB` | sum of all tiered data in all primary pools |
+| `SPACEMG_COPY_MB` | sum of all tiered data in all copy pools|
+| `TOTAL_MB` | total sum of all other measured above |
+| `BACKUP_ACTIVE_MB` | sum of all backup data stored in `activedatapools`|
 
 ## Important Remarks
 Depending on the kind of the storagepool some measures are not accessable:
