@@ -8,6 +8,8 @@ well, you'll figure out, I'm Linux addicted, so please forgive my ignorance of W
 This page is (always) under construction ;-)
 <img src="https://www.pngall.com/wp-content/uploads/2018/04/Under-Construction-PNG.png" alt="This page is under construction!" width="100"/>
 
+
+**Just becoming familiar with this GitHub flavor of wiki, I apologize for moving and reorganizing the content frequently.**
 ***
 
 
