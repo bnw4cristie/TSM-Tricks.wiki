@@ -1,6 +1,7 @@
 # N2K: DB2 Occupancy vs. Auditocc Table
-<img src="https://www.pngall.com/wp-content/uploads/2018/04/Under-Construction-PNG.png" alt="This page is under construction!" width="100"/>
-_Content must be verified._
+<img src="https://www.pngall.com/wp-content/uploads/2018/04/Under-Construction-PNG.png" alt="This page is under construction!" width="25"/>
+Content must be verified. 
+<img src="https://www.pngall.com/wp-content/uploads/2018/04/Under-Construction-PNG.png" alt="This page is under construction!" width="25"/>
 
 ## Meaning of different measures in the `OCCUPANCY` table
 - `LOGICAL_MB` is the amount of space that is used by a file space **after it is reduced by data deduplication**.
