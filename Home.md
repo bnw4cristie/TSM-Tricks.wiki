@@ -1,13 +1,10 @@
-Welcome to Bjørn's TSM-Tricks wiki :-)
+Welcome to Bjørn's TSM-Tricks (and Db2) wiki :-)
 
 Here I'll collect all the stuff and information I call useful but sometimes hard to find (again) dealing with IBM Storage Protect formerly known as *Tivoli Storage Manager (TSM)*
 
 well, you'll figure out, I'm Linux addicted, so please forgive my ignorance of Windows.
 
-<img src="https://www.pngall.com/wp-content/uploads/2018/04/Under-Construction-PNG.png" alt="This page is under construction!" width="100"/>
-This page is (always) under construction ;-)
-<img src="https://www.pngall.com/wp-content/uploads/2018/04/Under-Construction-PNG.png" alt="This page is under construction!" width="100"/>
-
+:construction: This page is (always) under construction ;-) :construction:
 
 **Just becoming familiar with this GitHub flavor of wiki, I apologize for moving and reorganizing the content frequently.**
 ***
@@ -51,3 +48,7 @@ This page is (always) under construction ;-)
 - [IBM Spectrum Protect server-supported file systems](https://www.ibm.com/support/pages/ibm-spectrum-protect-server-supported-file-systems)
 ### other Ressouces
 - [Landing Page for Support suggested by Holger Martens/IBM including overview on latest versions ](https://www.ibm.com/support/pages/node/1088176)
+
+# Db2 N2K
+- [Gathering db2support data (general remark)](https://www.ibm.com/docs/en/db2/11.5?topic=tools-db2support)
+- [Gathering db2support data on Windows](https://www.ibm.com/support/pages/db2-how-collect-db2support-windows-platforms)
