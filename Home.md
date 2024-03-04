@@ -52,4 +52,4 @@ well, you'll figure out, I'm Linux addicted, so please forgive my ignorance of W
 # Db2 N2K
 - [Gathering db2support data (general remark)](https://www.ibm.com/docs/en/db2/11.5?topic=tools-db2support)
 - [Gathering db2support data on Windows](https://www.ibm.com/support/pages/db2-how-collect-db2support-windows-platforms)
-- 
+- [some notes on `Occupancy`](https://github.com/bnw4cristie/TSM-Tricks/wiki/N2K::DB2::Occupancy)
