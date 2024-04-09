@@ -1,3 +1,5 @@
 # A collection of SQL commands
 
-t.b.d.
+## get Container, that ..
+
+- are filled less than X % and have been last accessed more than Y days
