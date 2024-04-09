@@ -50,6 +50,9 @@ well, you'll figure out, I'm Linux addicted, so please forgive my ignorance of W
 - [Landing Page for Support suggested by Holger Martens/IBM including overview on latest versions ](https://www.ibm.com/support/pages/node/1088176)
 
 # Db2 N2K
+- DB2 select commands
+  - [A exciting collection by Thobias Salazar Trevisan](https://github.com/thobiast/tsm_sql)
+  - [Own collection]()
 - [Gathering db2support data (general remark)](https://www.ibm.com/docs/en/db2/11.5?topic=tools-db2support)
 - [Gathering db2support data on Windows](https://www.ibm.com/support/pages/db2-how-collect-db2support-windows-platforms)
 - [some notes on `Occupancy`](https://github.com/bnw4cristie/TSM-Tricks/wiki/N2K::DB2::Occupancy)
