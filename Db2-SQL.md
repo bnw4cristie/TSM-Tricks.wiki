@@ -1,6 +1,6 @@
-# A collection of SQL commands
+just a collection of SQL commands
 
-## Container fragmentation
+# Container fragmentation
 
 - get containers, that are filled less than X % and have been last accessed more than Y days
 
