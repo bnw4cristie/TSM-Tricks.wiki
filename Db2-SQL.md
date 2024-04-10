@@ -2,6 +2,7 @@ just a collection of SQL commands
 
 # Container
 ## Container fragmentation
+> **PREFACE:** most select querys do not concider or identify containers that are new or just created for storing data. Therefore all examples below include a where clause `days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>10` skipping all containers accessed within the last 10 days. Please adapt this value to your request.
 
 - get containers, that are filled less than X % and have been last accessed more than Y days
 
@@ -18,7 +19,7 @@ just a collection of SQL commands
           STATE='AVAILABLE'
         )
 
-   .. limit to _DEDUP_ CONTAINERS only ..
+   .. same, but limit to _DEDUP_ CONTAINERS only 
 
       select count(*) as "# number", TYPE from CONTAINERS
         where (
@@ -30,7 +31,7 @@ just a collection of SQL commands
         )
         group by TYPE
 
-- estimate potential of space savings
+- estimate potential of space savings for container with at least 95% free space
 
       select (sum(TOTAL_SPACE_MB)-sum(FREE_SPACE_MB)) as "savings (MB)"from CONTAINERS
         where (
@@ -40,6 +41,31 @@ just a collection of SQL commands
         and
           STATE='AVAILABLE'
         )
+
+- show 10 container with the best space savings ratio, consider just those last written more than 10 days
+
+      select container_name, (FREE_SPACE_MB / TOTAL_SPACE_MB) as FREE_SPACE_RATIO, FREE_SPACE_MB from CONTAINERS
+        where
+        (
+          days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>10
+        and
+          STATE='AVAILABLE'
+        )
+        order by FREE_SPACE_RATIO DESC limit 10
+  - as before, but for _DEDUP_ containers only
+  
+        select container_name, (FREE_SPACE_MB / TOTAL_SPACE_MB) as FREE_SPACE_RATIO, FREE_SPACE_MB from CONTAINERS
+          where
+          (
+            days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>10
+          and
+            STATE='AVAILABLE'
+          and
+            TYPE='DEDUP'
+          )
+          order by FREE_SPACE_RATIO DESC limit 10
+
+
 - create commands for moving fragmented containers
 
       select 'move container ' ||
@@ -53,6 +79,7 @@ just a collection of SQL commands
         STATE='AVAILABLE'
       )
       limit 5
+
   - replace `as "TSM"` with `as "<your instance name>"` and you can issue the commands using _command routing_ or in _macro files_, e.g.
 
         Protect: TSMPROD>select 'move container ' ||  container_name || ' wait=yes' as "TSMPROD" from containers where (  (FREE_SPACE_MB / TOTAL_SPACE_MB)>0.95 and  days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>10 and  STATE='AVAILABLE') limit 5
