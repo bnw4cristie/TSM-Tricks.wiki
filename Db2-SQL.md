@@ -4,11 +4,7 @@ just a collection of SQL commands
 ## Container fragmentation
 > **PREFACE:** most select querys do not concider or identify containers that are new or just created for storing data. Therefore all examples below include a where clause `days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>10` skipping all containers accessed within the last 10 days. Please adapt this value to your request.
 
-- get containers, that are filled less than X % and have been last accessed more than Y days
-
-   `select count(*) as "# number" from CONTAINERS  where ( (FREE_SPACE_MB / TOTAL_SPACE_MB)>0.X and days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>Y and STATE='AVAILABLE')`
-
-   e.g. for less than 5% and 10 days:
+- get containers, that are filled less than 5 % and have been last accessed more than 10 days
 
       select count(*) as "# number" from CONTAINERS
         where (
@@ -19,17 +15,17 @@ just a collection of SQL commands
           STATE='AVAILABLE'
         )
 
-   .. same, but limit to _DEDUP_ CONTAINERS only 
+   - same, but limit to _DEDUP_ CONTAINERS only 
 
-      select count(*) as "# number", TYPE from CONTAINERS
-        where (
-          (FREE_SPACE_MB / TOTAL_SPACE_MB)>0.95
-        and
-          days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>10
-        and
-          STATE='AVAILABLE'
-        )
-        group by TYPE
+         select count(*) as "# number", TYPE from CONTAINERS
+           where (
+             (FREE_SPACE_MB / TOTAL_SPACE_MB)>0.95
+           and
+             days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>10
+           and
+             STATE='AVAILABLE'
+           )
+           group by TYPE
 
 - estimate potential of space savings for container with at least 95% free space
 
@@ -45,8 +41,7 @@ just a collection of SQL commands
 - show 10 container with the best space savings ratio, consider just those last written more than 10 days
 
       select container_name, (FREE_SPACE_MB / TOTAL_SPACE_MB) as FREE_SPACE_RATIO, FREE_SPACE_MB from CONTAINERS
-        where
-        (
+        where (
           days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>10
         and
           STATE='AVAILABLE'
@@ -55,8 +50,7 @@ just a collection of SQL commands
   - as before, but for _DEDUP_ containers only
   
         select container_name, (FREE_SPACE_MB / TOTAL_SPACE_MB) as FREE_SPACE_RATIO, FREE_SPACE_MB from CONTAINERS
-          where
-          (
+          where (
             days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>10
           and
             STATE='AVAILABLE'
