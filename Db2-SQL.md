@@ -10,27 +10,15 @@ just a collection of SQL commands
         where (
           (FREE_SPACE_MB / TOTAL_SPACE_MB)>0.95
         and
-          days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>7
+          days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>10
         and
           STATE='AVAILABLE'
         )
         group by STGPOOL_NAME, TYPE
 
-   - same, but limit to _DEDUP_ CONTAINERS only 
+   - estimate potential of space savings for container with at least 95% free space
 
-         select count(*) as "# number", TYPE from CONTAINERS
-           where (
-             (FREE_SPACE_MB / TOTAL_SPACE_MB)>0.95
-           and
-             days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>10
-           and
-             STATE='AVAILABLE'
-           )
-           group by TYPE
-
-- estimate potential of space savings for container with at least 95% free space
-
-      select (sum(TOTAL_SPACE_MB)-sum(FREE_SPACE_MB)) as "savings (MB)"from CONTAINERS
+      select STGPOOL_NAME, TYPE,(sum(TOTAL_SPACE_MB)-sum(FREE_SPACE_MB)) as "savings (MB)"from CONTAINERS
         where (
           (FREE_SPACE_MB / TOTAL_SPACE_MB)>0.95
         and
@@ -38,6 +26,7 @@ just a collection of SQL commands
         and
           STATE='AVAILABLE'
         )
+        group by STGPOOL_NAME, TYPE
 
 - show 10 container with the best space savings ratio, consider just those last written more than 10 days
 
