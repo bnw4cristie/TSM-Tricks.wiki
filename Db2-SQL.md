@@ -6,7 +6,7 @@ just a collection of SQL commands
 
 - get containers, that are filled less than 5 % and have been last accessed more than 10 days
 
-      select count(*) as "# number" from CONTAINERS
+      select STGPOOL_NAME, TYPE, count(*) as "# number" from CONTAINERS
         where (
           (FREE_SPACE_MB / TOTAL_SPACE_MB)>0.95
         and
@@ -14,6 +14,7 @@ just a collection of SQL commands
         and
           STATE='AVAILABLE'
         )
+        group by STGPOOL_NAME, TYPE
 
    - same, but limit to _DEDUP_ CONTAINERS only 
 
