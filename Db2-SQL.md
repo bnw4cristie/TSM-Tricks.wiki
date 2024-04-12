@@ -8,7 +8,7 @@ just a collection of SQL commands
 
       select STGPOOL_NAME, TYPE, count(*) as "# number" from CONTAINERS
         where (
-          (FREE_SPACE_MB / TOTAL_SPACE_MB)>(1-5/100)
+          (FREE_SPACE_MB / TOTAL_SPACE_MB)>0.95
         and
           days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>7
         and
