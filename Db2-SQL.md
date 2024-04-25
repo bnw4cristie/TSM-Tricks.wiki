@@ -50,7 +50,7 @@ just a collection of SQL commands
           order by FREE_SPACE_RATIO DESC limit 10
 
 
-- create commands for moving fragmented containers
+- create commands for moving fragmented containers order by most highest free space ration first
 
       select 'move container ' ||
         container_name || ' wait=yes' as "TSM"
@@ -62,11 +62,11 @@ just a collection of SQL commands
       and
         STATE='AVAILABLE'
       )
-      limit 5
+      order by (FREE_SPACE_MB / TOTAL_SPACE_MB) DESC limit 5
 
   - replace `as "TSM"` with `as "<your instance name>"` and you can issue the commands using _command routing_ or in _macro files_, e.g.
 
-        Protect: TSMPROD>select 'move container ' ||  container_name || ' wait=yes' as "TSMPROD" from containers where (  (FREE_SPACE_MB / TOTAL_SPACE_MB)>0.95 and  days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>10 and  STATE='AVAILABLE') limit 5
+        Protect: TSMPROD>select 'move container ' ||  container_name || ' wait=yes' as "TSMPROD" from containers where (  (FREE_SPACE_MB / TOTAL_SPACE_MB)>0.95 and  days(CURRENT_TIMESTAMP)-days(LASTWR_DATE)>10 and  STATE='AVAILABLE') order by (FREE_SPACE_MB / TOTAL_SPACE_MB) DESC limit 5
         
         TSMPROD: move container G:\TSMContainer4\08\000000000000089c.ncf wait=yes
         
