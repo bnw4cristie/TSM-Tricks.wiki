@@ -46,6 +46,10 @@ dsmserv MAINT
 
 Due to the [ISP documentation](https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=utilities-dsmserv-start-server) windows should work in the same way as Linux
 
+> Let's assume, 
+> - the server config is located in `D:\TSM123-Config`
+> - the server name is `tsm123`
+
 1) run Windows-Commandline as admin:
 
 ![How to Run Windows CMD in Admin mode](https://github.com/bnw4cristie/TSM-Tricks/blob/main/Wiki-Pictures/cmdasadmin.png)
@@ -144,3 +148,4 @@ Starting the instance *without* the '-k <Instance Name>' seems to work, but righ
 ### further readings
 
 - [IBM Documentation on server start](https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=utilities-dsmserv-start-server)
+- [IBM Documentation on server start in maintenance mode](https://www.ibm.com/docs/en/spectrum-protect/8.1.10?topic=systems-windows-starting-server-in-maintenance-mode)
