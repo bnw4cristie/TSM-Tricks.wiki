@@ -85,3 +85,27 @@ with
   :
   :  Total elapsed time (seconds):	52
   ```
+- Testing a `M.2-Sata` disk in comparison, the IOPS values do not look very reliable, as they are around **8 times higher** than those of the technically more powerful disk:<br>
+  _Testing my Notebook having a single M.2-SATA ssd only:_<br>
+  ```
+  $ sudo perl -f tsmconfig/tsmdiskperf.pl workload=db fslist=/local/
+  ======================================================================
+  : IBM Spectrum Protect disk performance test	(Program version 4.3)
+  :
+  : Workload type:		db
+  : Number of filesystems:	1
+  : Mode:				writeread  
+  : Thread count per FS:		2
+  : I/Os per thread:		250000
+  : File size:			10 GB
+  :
+  ======================================================================
+  [ ... ]
+  ===================================================================
+  :  RESULTS:
+  [ ... ]
+  :  Average IOPS:			315366.57
+  :  Peak IOPS:				315366.57 at  
+  :
+  :  Total elapsed time (seconds):	98
+  ```
