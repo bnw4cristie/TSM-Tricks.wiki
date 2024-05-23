@@ -4,7 +4,14 @@ The script cannot be found directly using google or so, because it's part of the
 
 An [IBM Technote on the diskperf tool](https://www-01.ibm.com/support/docview.wss?uid=swg22015809) gives some hints in interpreting the results, but does not include a link for the download (the link towards the blueprints itself is also broken).
 
-With Blueprint Version 5.1 IBM changed the name of the diskperf tool to _spdiskperf.pl_ and put all tools (also for all supported operating system) in one single [zip file](https://www.ibm.com/support/pages/system/files/inline-files/sp-config-v51.zip).<br>
+With Blueprint Version 5.1 IBM did something really silly:
+- First, IBM sets up a file tree for differing Windows from Linux and AIX.
+- Within the [`.zip` file](https://www.ibm.com/support/pages/system/files/inline-files/sp-config-v51.zip) there's as well a script called `spdiskperf.pl` as one named `tsmdiskperf.pl`. Comparing both, you'll figure out only that lines differ, where the script name is mentioned.
+- Within the [`.tar.gz` file](https://www.ibm.com/support/pages/system/files/inline-files/sp-config.tar.gz), there's still `tsmdiskperf.pl` only :confused:
+- comparing the `tsmdiskperf.pl` in version 5.1 with version 4.4 (while the file is still called [`tsmconfig_v43`](https://www.ibm.com/support/pages/system/files/inline-files/tsmconfig_v43_0.zip)), the changes are -- cosmetic only:
+  - IBM _Storage_ Protect instead of IBM _Spectrum_ Protect
+  - using the folder structure mentioned above to access the dependent binaries
+  - **BUT**, the binaries for Linux (`ldeedee`) and AIX (`adeedee`) are binary identical, only the windows tool differs
 
 
 ## General Remarks
