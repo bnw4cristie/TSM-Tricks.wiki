@@ -11,7 +11,7 @@ With Blueprint Version 5.1 IBM changed the name of the diskperf tool to _spdiskp
 - using Linux some additional packages are needed:
   - Debian / Ubuntu:<br>`sudo apt-get install sysstat`
   - SLES (at least SLES12):<br>`sudo zypper install sysstat iotop`
-  - RHEL + Derivates:<br>`dnf -y install cpan
+  - RHEL + Derivates:<br>`dnf -y install sysstat cpan`
 - upcoming with version 5.1 especially the linux tools have no _execution bit_ set, so you have set it before using the diskperf tool:<br>
   `sudo chmod +x SP-Config/sp-config/bin/linux/*`
 
