@@ -34,3 +34,9 @@ with
   - `[devs=dev1,dev2,...]` : list of filesystems given by it' device path. *Optional*, default is usage of `fslist=`
   - `[rand=randlow|randmed|randhigh]` : t.b.d.
   - `[size=xsmall]` : setting for small environment limits the number of I/Os per Thread to 5000 (instead of 250k for <= 4 Filespaces, 500k for <= 8 Filespaces)
+
+## Experience & Pain Points
+- Using the `devs=` option expects a database directory for _tsminst1_:<br>
+  `ERROR: The directory /tsminst1/TSMdbspace00 does not exist`<br>
+  => using this option with a setup not fulfilling the blueprint completely, does not work :-(
+  => use the (default) `fslist=` option instead
