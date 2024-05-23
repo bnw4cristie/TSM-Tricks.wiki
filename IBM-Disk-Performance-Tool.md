@@ -47,6 +47,8 @@ with
   `ERROR: The directory /tsminst1/TSMdbspace00 does not exist`<br>
   => using this option with a setup not fulfilling the blueprint completely, does not work :-(
   => use the (default) `fslist=` option instead
+
+### Silly, non-reliable or missing values
 - Running both tools (`tsmdiskperf.pl` V4.3 as well as `spdiskperf.pl` V5.1) either on _Debian 12_ or _RockyLinux 9.4_ fails on calculating the _Throughput_ values:<br>
   Example from a _Rocky Linux 9.4_ host, testing an single nvme disk:<br>
   ```
@@ -109,3 +111,81 @@ with
   :
   :  Total elapsed time (seconds):	98
   ```
+- Using the same disk, but with a different workload, the values are even higher:<br>
+  ```
+  $ sudo perl -f tsmconfig/tsmdiskperf.pl workload=stgpool mode=writeread fslist=/local/
+  ======================================================================
+  : IBM Spectrum Protect disk performance test	(Program version 4.3)
+  :
+  : Workload type:		stgpool
+  : Number of filesystems:	1
+  : Mode:				writeread
+  : Files to write per fs:	5
+  : File size:			2 GB
+  : Workload type:		db
+  :
+  ======================================================================
+  [ ... ]
+  ===================================================================
+  :  RESULTS:
+  [ ... ]
+  :
+- Testing a `M.2-Sata` disk in comparison, the IOPS values do not look very reliable, as they are around **8 times higher** than those of the technically more powerful disk:<br>
+  _Testing my Notebook having a single M.2-SATA ssd only:_<br>
+  ```
+  $ sudo perl -f tsmconfig/tsmdiskperf.pl workload=db fslist=/local/
+  ======================================================================
+  : IBM Spectrum Protect disk performance test	(Program version 4.3)
+  :
+  : Workload type:		db
+  : Number of filesystems:	1
+  : Mode:				writeread  
+  : Thread count per FS:		2
+  : I/Os per thread:		250000
+  : File size:			10 GB
+  :
+  ======================================================================
+  [ ... ]
+  ===================================================================
+  :  RESULTS:
+  [ ... ]
+:  Average IOPS:			1168376.06
+:  Peak IOPS:				1168376.06 at  
+:
+:  Total elapsed time (seconds):	267
+
+  ```
+$ sudo perl -f SP-Config/sp-config/spdiskperf.pl workload=stgpool mode=writeonly fslist=/mnt/nvme
+[sudo] password for bnw: 
+======================================================================
+: IBM Storage Protect disk performance test	(Program version 5.1)
+:
+: Workload type:		stgpool
+: Number of filesystems:	1
+: Mode:				writeonly
+: Files to write per fs:	5
+: File size:			2 GB
+:
+======================================================================
+:
+: Beginning I/O test.
+: The test can take upwards of ten minutes, please be patient ...
+: Starting write thread ID: 1 on filesystem /mnt/nvme
+: All threads are finished.  Stopping iostat process with id 26102
+===================================================================
+:  RESULTS:
+:  Devices reported on from  output:
+:  dm-2
+:
+:  Average R Throughput (KB/sec):	0.00
+:  Average W Throughput (KB/sec):	0.00
+:  Avg Combined Throughput (MB/sec):	0.00
+:  Max Combined Throughput (MB/sec):	0.00
+:
+:  Average IOPS:			3.50
+:  Peak IOPS:				69.90 at 05/23/2024 04:24:51
+:
+:  Total elapsed time (seconds):	133
+===================================================================
+
+
