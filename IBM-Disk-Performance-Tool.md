@@ -40,3 +40,40 @@ with
   `ERROR: The directory /tsminst1/TSMdbspace00 does not exist`<br>
   => using this option with a setup not fulfilling the blueprint completely, does not work :-(
   => use the (default) `fslist=` option instead
+- Running both tools (`tsmdiskperf.pl` V4.3 as well as `spdiskperf.pl` V5.1) either on _Debian 12_ or _RockyLinux 9.4_ fails on calculating the _Throughput_ values:<br>
+  ```
+  $ sudo perl -f SP-Config/sp-config/spdiskperf.pl workload=db mode=writeread fslist=/mnt/nvme/
+  ======================================================================
+  : IBM Storage Protect disk performance test	(Program version 5.1)
+  :
+  : Workload type:		db
+  : Number of filesystems:	1
+  : Mode:				writeread
+  : Thread count per FS:		2
+  : I/Os per thread:		250000
+  : File size:			10 GB
+  :
+  ======================================================================
+  :
+  : Creating files of 10 GB to simulate IBM Storage Protect DB.
+  : Issuing command SP-Config/sp-config/bin/linux/ldeedee if=/dev/randmed of=/mnt/nvme/disk_perf__1 bs=1024k count=10240 dio=2 > /dev/null 2>&1
+  : Issuing command SP-Config/sp-config/bin/linux/ldeedee if=/dev/randmed of=/mnt/nvme/disk_perf__2 bs=1024k count=10240 dio=2 > /dev/null 2>&1
+  :
+  : Beginning I/O test.
+  : The test can take upwards of ten minutes, please be patient ...
+  : All threads are finished.  Stopping iostat process with id 12869
+  ===================================================================
+  RESULTS:
+  :  Devices reported on from  output:
+  :  dm-2 
+  :
+  :  Average R Throughput (KB/sec):	0.00
+  :  Average W Throughput (KB/sec):	0.00
+  :  Avg Combined Throughput (MB/sec):	0.00
+  :  Max Combined Throughput (MB/sec):	0.00
+  :
+  :  Average IOPS:			39201.91
+  :  Peak IOPS:				63726.42 at 05/23/2024 09:37:47
+  :
+  :  Total elapsed time (seconds):	52
+  ```
