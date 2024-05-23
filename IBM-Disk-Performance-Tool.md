@@ -48,6 +48,7 @@ with
   => using this option with a setup not fulfilling the blueprint completely, does not work :-(
   => use the (default) `fslist=` option instead
 - Running both tools (`tsmdiskperf.pl` V4.3 as well as `spdiskperf.pl` V5.1) either on _Debian 12_ or _RockyLinux 9.4_ fails on calculating the _Throughput_ values:<br>
+  Example from a _Rocky Linux 9.4_ host, testing an single nvme disk:<br>
   ```
   $ sudo perl -f SP-Config/sp-config/spdiskperf.pl workload=db mode=writeread fslist=/mnt/nvme/
   ======================================================================
