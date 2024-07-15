@@ -28,7 +28,7 @@ You can enter the `DSMADMC` command with your user ID and password by using the 
 ```
 dsmadmc -id=sullivan -password=secret -outfile=save.out query node 
 ```
-
+> See more examples in last section of this page!
 ## Options
 
 Administrative client options can be specified with the `DSMADMC` command and are valid from an administrative client session only. You can type an option in uppercase letters, lowercase letters, or any combination. Uppercase letters denote the shortest acceptable abbreviation. If an option appears entirely in uppercase letters, you cannot abbreviate it.
@@ -87,6 +87,10 @@ Specifies that a newline character is written after the command prompt and comma
 ### `-NOConfirm`
 
 Specifies that you do not want Tivoli Storage Manager to request confirmation before processing commands that affect the availability of the server or data that is managed by the server.
+
+### `-OPTFILE=filename`
+
+> Non-documented option, that allows to name a dedicated `dsm.opt` file. This may either contain the full client config (for Windows) or determin the server stanza as given in the `dsm.sys` file (Linux, MacOS). The file name can be any name and does not have to contain a "dsm" or have the suffix ".opt". <br> Names such as `ISP08.test` or `ISP4.withOptionX` are therefore permitted! 
 
 ### `-OUTfile`
 
@@ -149,4 +153,13 @@ Specifies a TCP/IP server address for a Tivoli Storage Manager server. The `TCPS
 Coming soon ;-)
 
 # old ressources
-[Reference page for dsmadmc V7.1.6](https://www.ibm.com/support/knowledgecenter/SSGSG7_7.1.6/srv.reference/r_cmdline_adclient_options.html) (Date of access: Aug, 1st, 2016)
+[Reference page for dsmadmc V8.1.23](https://www.ibm.com/docs/en/storage-protect/8.1.23?topic=client-administrative-options) (Date of access: July 15th, 2024)
+---
+# Examples for using the admin CLI
+## General advise: create shortcuts for using dsmadmc
+As Credentials are very valuable secrets, concider using the credential file option.
+### Linux
+create an alias for every server you want to manage, e.g.
+### Windows
+### Mac
+By now I've no access to a mac, so I cannot give any advise :-(
