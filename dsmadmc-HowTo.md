@@ -41,7 +41,7 @@ If the input is redirected, only the command output is displayed. If this option
 
 ### `-CHECKAliashalt`
 
-Allows the administrative client to recognize an alias for the `HALT` command as set in the ALIASHALT server option. See [ALIASHALT](https://www.ibm.com/docs/en/SSEQVQ_8.1.20/srv.reference/r_opt_server_aliashalt.html#r_opt_server_aliashalt) for details.
+Allows the administrative client to recognize an alias for the `HALT` command as set in the ALIASHALT server option. See [ALIASHALT](https://www.ibm.com/docs/en/SSEQVQ_8.1.23/srv.reference/r_opt_server_aliashalt.html#r_opt_server_aliashalt) for details.
 
 ### `-COMMAdelimited`
 
@@ -88,10 +88,6 @@ Specifies that a newline character is written after the command prompt and comma
 
 Specifies that you do not want Tivoli Storage Manager to request confirmation before processing commands that affect the availability of the server or data that is managed by the server.
 
-### `-OPTFILE=filename`
-
-> Non-documented option, that allows to name a dedicated `dsm.opt` file. This may either contain the full client config (for Windows) or determin the server stanza as given in the `dsm.sys` file (Linux, MacOS). The file name can be any name and does not have to contain a "dsm" or have the suffix ".opt". <br> Names such as `ISP08.test` or `ISP4.withOptionX` are therefore permitted! 
-
 ### `-OUTfile`
 
 Specifies that output from a server query is displayed in one row. If the output in a row exceeds the column width that is defined by the server, the output is displayed on multiple lines in that row. This option is available in batch mode only.
@@ -135,7 +131,9 @@ Specifies that Tivoli Storage Manager does not display standard output messages 
 
 ### `-SErveraddress`
 
-Specifies the server stanza in the dsm.sys file. The client uses the server stanza to determine the server it connects to. *The `SErveraddress` option is supported by administrative clients that are running on UNIX, Linux, and Macintosh operating systems only.*
+Specifies the server stanza in the dsm.sys file. The client uses the server stanza to determine the server it connects to. 
+
+> *The `SErveraddress` option is supported by administrative clients that are running on UNIX, Linux, and Macintosh operating systems only.*
 
 ### `-TABdelimited`
 
@@ -143,16 +141,27 @@ Specifies that any tabular output from a server query is to be formatted as tab-
 
 ### `-TCPPort`
 
-Specifies a TCP/IP port address for a Tivoli Storage Manager server. The `TCPPORT` option is only supported by administrative clients that are running on Windows operating systems and is valid on the Windows administrative client command line.
+Specifies a TCP/IP port address for a Tivoli Storage Manager server. 
+
+> The `TCPPORT` option is only supported by administrative clients that are running on Windows operating systems and is valid on the Windows administrative client command line.
 
 ### `-TCPServeraddress`
 
-Specifies a TCP/IP server address for a Tivoli Storage Manager server. The `TCPSERVERADDRESS` option is only supported by administrative clients that are running on Windows operating systems and is valid on the Windows administrative client command line. In addition to the options that are listed here, you can also specify any option that is in the client options file. Each option must be preceded with a hyphen and delimited with a space.
+Specifies a TCP/IP server address for a Tivoli Storage Manager server. 
+
+> The `TCPSERVERADDRESS` option is only supported by administrative clients that are running on Windows operating systems and is valid on the Windows administrative client command line. 
+
+In addition to the options that are listed here, you can also specify any option that is in the client options file. Each option must be preceded with a hyphen and delimited with a space, e.g.
+
+#### `-OPTFILE=filename`
+
+Allows to name a dedicated `dsm.opt` file. This may either contain the full client config (for Windows) or determin the server stanza as given in the `dsm.sys` file (Linux, MacOS). The file name can be any name and does not have to contain a "dsm" or have the suffix ".opt". <br> Names such as `ISP08.test` or `ISP4.withOptionX` are therefore permitted! 
+
 
 # printerfriendly pdf
 Coming soon ;-)
 
-# old ressources
+# Ressources
 [Reference page for dsmadmc V8.1.23](https://www.ibm.com/docs/en/storage-protect/8.1.23?topic=client-administrative-options) (Date of access: July 15th, 2024)
 ---
 # Examples for using the admin CLI
