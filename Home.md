@@ -36,16 +36,19 @@ well, you'll figure out, I'm Linux addicted, so please forgive my ignorance of W
   - [ISP Operations Center Fixpacks](https://public.dhe.ibm.com/storage/tivoli-storage-management/patches/opcenter/) <br>
   **IMPORTANT: IBM stopped the delivery of Fixpacks with version 8.1.16! Since then only e-fixes can requested from the support!**
 ## IBM documentation
-- [ISP New Features and updates overview](https://www.ibm.com/docs/en/storage-protect/8.1.21?topic=servers-whats-new)
+- [ISP New Features and updates overview](https://www.ibm.com/docs/en/storage-protect/8.1.23?topic=servers-whats-new)
 - [List of APARs fixed](https://www.ibm.com/support/pages/node/6447173)
-- [ISP 8.1.21 Admin Command Reference](https://www.ibm.com/docs/en/storage-protect/8.1.21?topic=utilities-administrative-commands)
-- [ISP 8.1.21 Server Options Reference](https://www.ibm.com/docs/en/storage-protect/8.1.21?topic=utilities-server-options)
-- [ISP 8.1.21 Client Options Reference](https://www.ibm.com/docs/en/storage-protect/8.1.21?topic=options-client-reference)
+- [ISP 8.1.23 Admin Command Reference](https://www.ibm.com/docs/en/storage-protect/8.1.23?topic=utilities-administrative-commands)
+- [ISP 8.1.23 Server Options Reference](https://www.ibm.com/docs/en/storage-protect/8.1.23?topic=utilities-server-options)
+- [ISP 8.1.23 Client Options Reference](https://www.ibm.com/docs/en/storage-protect/8.1.23?topic=options-client-reference)
 ### further IBM documentation
 - [IBM Spectrum Protect Blueprints, including tools for sizing and performance measurement](https://www.ibm.com/support/pages/node/1146352)
   - [IBM Disk Performance Monitoring Tool]
 - [(Background-)Information about Distributing ISP Certificates to the clients](https://www.ibm.com/docs/en/storage-protect/8.1.21?topic=errors-automating-distribution-storage-protect-server-certificate-clients)
 - [IBM Spectrum Protect server-supported file systems](https://www.ibm.com/support/pages/ibm-spectrum-protect-server-supported-file-systems)
+- [Moving ISP Database and Log directory (Description for V7 only, but works for V8 also)](https://www.ibm.com/docs/en/tsm/7.1.1?topic=server-moving-only-database)
+- [Reverting TSM to an older version (V8.1.5 is newest)](https://www.ibm.com/docs/en/spectrum-protect/8.1.5?topic=server-aix-reverting-from-version-815-previous)
+
 ### other Ressouces
 - [Landing Page for Support suggested by Holger Martens/IBM including overview on latest versions ](https://www.ibm.com/support/pages/node/1088176)
 
